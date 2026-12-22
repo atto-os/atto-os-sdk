@@ -1,0 +1,20 @@
+// Atto: SDK capability negotiation sketch.
+//
+// A consumer declares the capabilities it needs plus a minimum SDK
+// version; negotiation succeeds only when the provider offers every
+// capability at a version that meets the minimum. Fail-closed: any
+// missing capability or too-low version rejects the whole request.
+//
+// The runtime interpreter for .atto lives in atto-os-runtime; this file
+// is illustrative.
+
+actor Client:
+    // Request: {"caps": ["fs", "net"], "min_version": "1.2.0"}
+    send Negotiate to Sdk:
+        caps: ["fs", "net"]
+        min_version: "1.2.0"
+
+actor Sdk:
+    // Offer: {"caps": ["fs", "net", "gpu"], "version": "1.3.0"}
+    on Negotiate from Client:
+        reply Satisfied
